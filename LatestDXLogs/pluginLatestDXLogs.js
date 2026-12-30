@@ -15,7 +15,8 @@ const DX_SESSION_TIME = 1440;               // minutes before plugin fades out
 const DX_CYCLE_TIME = 8;                    // seconds before cycling to the next entry
 const DX_MAX_AGE_MIN = 12;                  // ignore entries older than x hours
 const EVENT_LOCATION = 1;                   // fixed ticker location: 1, 2, 3, 4, or 5
-const EVENT_LOCATION_OFFSET_MOBILE = 0;     // offset in px for mobile
+const EVENT_LOCATION_OFFSET = 0;            // offset in px for desktop, positive moves down
+const EVENT_LOCATION_OFFSET_MOBILE = 0;     // offset in px for mobile, positive moves down
 
 //////////////////////////////////////////////////////////////////////////////////////////
 
@@ -168,11 +169,13 @@ function showDxEntry(entry, useFade = true, highlight = false) {
             bottomValue = `calc(${innerWidth <= 768 ? `100% - ${EVENT_LOCATION_OFFSET_MOBILE + mobileOffset}px` : (innerHeight <= 720 && innerWidth >= 920) ? '50% + 6.5px' : '50% - 1px'})`;
         }
 
+        // Desktop offset uses translate, which UI Add-on Pack Enhanced's page layouts leave alone
         note.style.cssText = `
             position: absolute;
             left: 50%;
             bottom: ${bottomValue};
             transform: translateX(-50%);
+            translate: 0 ${innerWidth > 768 ? EVENT_LOCATION_OFFSET : 0}px;
             opacity: 0;
             transition: opacity 0.8s ease, filter 0.3s ease;
             pointer-events: auto;
